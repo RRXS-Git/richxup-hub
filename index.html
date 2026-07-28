@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RichXUP — Practical tools from 20+ years in business | RRXS</title>
+<meta name="description" content="RichXUP (RRXS) — digital playbooks and practical tools for professionals building a one-person business, plus desk and cable organisers. 20+ years of Fortune 500 commercial leadership, now building solo.">
+<meta property="og:title" content="RichXUP — Practical tools from 20+ years in business">
+<meta property="og:description" content="Digital playbooks for professionals going solo, and desk gear that keeps the workspace clear. Two storefronts, one operator.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1a3c2a">
+<style>
+  :root{
+    --green:#1a3c2a; --green-d:#14301f; --green-l:#2c5340;
+    --cream:#f5f0e8; --tan:#d4a574; --tan-d:#a8763c;
+    --ink:#23282b; --muted:#5b6b60; --line:#ddd3c1;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:Georgia,"Iowan Old Style",Palatino,serif;
+    background:var(--cream); color:var(--ink); line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sans{font-family:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+
+  /* ---------- top bar ---------- */
+  .topbar{background:var(--green);padding:18px 0}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand{font-family:"Avenir Next","Helvetica Neue",sans-serif;color:var(--cream);
+    font-weight:700;font-size:19px;letter-spacing:.02em}
+  .brand span{color:var(--tan)}
+  .topbar nav a{font-family:"Avenir Next","Helvetica Neue",sans-serif;color:#bcc9bf;
+    text-decoration:none;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;margin-left:22px}
+  .topbar nav a:hover{color:var(--tan)}
+
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(160deg,#20492f,#14301f 70%);color:var(--cream);
+    padding:76px 0 84px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-140px;bottom:-190px;width:460px;height:460px;
+    border-radius:50%;background:rgba(212,165,116,.09)}
+  .eyebrow{font-family:"Avenir Next","Helvetica Neue",sans-serif;color:var(--tan);
+    font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase}
+  .hero h1{font-size:clamp(30px,5.2vw,50px);line-height:1.14;margin:20px 0 0;font-weight:700;
+    letter-spacing:-.015em;position:relative}
+  .hero h1 em{font-style:normal;color:var(--tan)}
+  .rule{width:74px;height:4px;background:var(--tan);margin:26px 0}
+  .hero p{font-size:clamp(16px,2.2vw,19px);color:#ddd2be;max-width:620px;position:relative}
+  .hero .meta{margin-top:30px;position:relative}
+  .hero .meta span{display:inline-block;border:1px solid rgba(212,165,116,.45);border-radius:22px;
+    padding:7px 16px;margin:0 8px 8px 0;font-family:"Avenir Next","Helvetica Neue",sans-serif;
+    font-size:13px;color:#e7ddcd}
+
+  /* ---------- sections ---------- */
+  section{padding:66px 0}
+  h2{font-size:clamp(23px,3.4vw,31px);color:var(--green);line-height:1.25;letter-spacing:-.01em}
+  .lead{color:var(--muted);margin-top:12px;max-width:660px;font-size:17px}
+
+  /* ---------- store cards ---------- */
+  .stores{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:38px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:34px 30px 30px;
+    display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(26,60,42,.13)}
+  .card .tag{font-family:"Avenir Next","Helvetica Neue",sans-serif;font-size:11px;font-weight:700;
+    letter-spacing:.19em;text-transform:uppercase;color:var(--tan-d)}
+  .card h3{font-size:24px;color:var(--green);margin:12px 0 4px;line-height:1.25}
+  .card .sub{font-family:"Avenir Next","Helvetica Neue",sans-serif;font-size:13.5px;color:#8a9a8f;
+    letter-spacing:.03em;margin-bottom:16px}
+  .card p{color:var(--muted);font-size:16px;flex:1}
+  .card ul{list-style:none;margin:16px 0 0;padding:0}
+  .card li{position:relative;padding-left:20px;margin-bottom:8px;font-size:15.5px;color:var(--ink)}
+  .card li:before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;
+    border-radius:50%;background:var(--tan)}
+  .btn{display:inline-block;margin-top:26px;background:var(--green);color:var(--cream);
+    font-family:"Avenir Next","Helvetica Neue",sans-serif;font-weight:700;font-size:15px;
+    letter-spacing:.03em;text-decoration:none;padding:15px 26px;border-radius:5px;text-align:center;
+    transition:background .18s ease}
+  .btn:hover{background:var(--green-l)}
+  .btn.alt{background:var(--tan);color:var(--green-d)}
+  .btn.alt:hover{background:#c2915d}
+
+  /* ---------- featured ---------- */
+  .featured{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .feat-row{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;margin-top:30px;
+    background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:30px}
+  .feat-row h3{font-size:22px;color:var(--green);line-height:1.3}
+  .feat-row .price{font-family:"Avenir Next","Helvetica Neue",sans-serif;font-size:30px;
+    font-weight:700;color:var(--green);white-space:nowrap;text-align:center}
+  .feat-row .price small{display:block;font-size:12px;color:var(--muted);font-weight:400;
+    letter-spacing:.07em;margin-top:4px}
+
+  /* ---------- about ---------- */
+  .about{background:var(--green);color:var(--cream)}
+  .about h2{color:var(--cream)}
+  .about p{color:#cfd9d0;margin-top:16px;max-width:700px;font-size:17px}
+  .about .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:38px}
+  .fact{border-top:2px solid rgba(212,165,116,.5);padding-top:14px}
+  .fact b{display:block;font-family:"Avenir Next","Helvetica Neue",sans-serif;font-size:25px;color:var(--tan)}
+  .fact span{font-family:"Avenir Next","Helvetica Neue",sans-serif;font-size:13px;color:#a9b8ac;
+    letter-spacing:.04em}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--green-d);color:#8fa093;padding:38px 0;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  footer a{color:var(--tan);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .sans-sm{font-family:"Avenir Next","Helvetica Neue",sans-serif;font-size:13px;letter-spacing:.04em}
+
+  @media(max-width:760px){
+    .stores{grid-template-columns:1fr}
+    .feat-row{grid-template-columns:1fr;text-align:left}
+    .about .facts{grid-template-columns:1fr 1fr}
+    section{padding:52px 0}
+    .hero{padding:58px 0 64px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">RichX<span>UP</span> <span style="opacity:.5">·</span> RRXS</div>
+    <nav class="sans">
+      <a href="#stores">Stores</a>
+      <a href="#featured">Featured</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">RRXS · Rise With Others</div>
+    <h1>20+ years inside the company.<br>Now building <em>on my own</em> — and sharing the tools.</h1>
+    <div class="rule"></div>
+    <p>Practical playbooks for professionals turning decades of hard-won judgment into a one-person business — plus a small line of desk gear that keeps the workspace clear. Two storefronts, one operator.</p>
+    <div class="meta sans">
+      <span>Fortune 500 commercial background</span>
+      <span>Consumer &amp; industrial</span>
+      <span>Five countries</span>
+      <span>Now solo</span>
+    </div>
+  </div>
+</header>
+
+<section id="stores">
+  <div class="wrap">
+    <h2>Two storefronts</h2>
+    <p class="lead">Digital tools live on Gumroad. Physical desk accessories ship from the Shopify store. Pick the one you need.</p>
+
+    <div class="stores">
+
+      <div class="card">
+        <div class="tag">Digital · Instant download</div>
+        <h3>RichXUP on Gumroad</h3>
+        <div class="sub sans">richxup.gumroad.com</div>
+        <p>Checklists, worksheets and playbooks for people leaving corporate to build something of their own — written from the inside, not from theory.</p>
+        <ul>
+          <li>7-day action plans &amp; startup checklists</li>
+          <li>Fill-in worksheets and swipe templates</li>
+          <li>Pricing and positioning toolkits</li>
+        </ul>
+        <a class="btn" href="https://richxup.gumroad.com" target="_blank" rel="noopener noreferrer">Browse digital tools →</a>
+      </div>
+
+      <div class="card">
+        <div class="tag">Physical · Ships to you</div>
+        <h3>OK4U UK on Shopify</h3>
+        <div class="sub sans">iyzqc5-xc.myshopify.com</div>
+        <p>A small, focused line of magnetic cable clips and desk organisers — the unglamorous things that make a one-person workspace actually work.</p>
+        <ul>
+          <li>Magnetic cable organiser clips</li>
+          <li>Desktop magnetic storage &amp; parts organisers</li>
+          <li>Simple, functional, no clutter</li>
+        </ul>
+        <a class="btn alt" href="https://iyzqc5-xc.myshopify.com" target="_blank" rel="noopener noreferrer">Visit the shop →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="featured" class="featured">
+  <div class="wrap">
+    <h2>Start here</h2>
+    <p class="lead">If you only take one thing: the checklist that turns "I should start something" into one definite offer.</p>
+
+    <div class="feat-row">
+      <div>
+        <h3>40+ Micro Studio Startup Checklist</h3>
+        <p class="lead" style="margin-top:10px">Six dimensions, 48 actionable items, and a positioning formula — built for people with 20+ years of experience and very little patience for fluff. Instant PDF download.</p>
+        <a class="btn" href="https://richxup.gumroad.com/l/nuqou" target="_blank" rel="noopener noreferrer">Get the checklist →</a>
+      </div>
+      <div class="price">$9.99<small>ONE-TIME</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <h2>Who's behind this</h2>
+    <p>I spent 20+ years as a commercial executive inside Fortune 500 manufacturers — starting on the sales floor, running a national product line, then leading commercial teams across five countries in both consumer goods and industrial businesses. Twice along the way I stepped out to build something of my own; this time it's for good.</p>
+    <p>Everything here comes from that transition — the detours included. No overnight-success stories. Just the tools I wish I'd had.</p>
+    <div class="facts">
+      <div class="fact"><b>20+</b><span>YEARS IN BUSINESS</span></div>
+      <div class="fact"><b>5</b><span>COUNTRIES LED</span></div>
+      <div class="fact"><b>2</b><span>VENTURES OF MY OWN</span></div>
+      <div class="fact"><b>1</b><span>PERSON, NOW</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="sans-sm">© RRXS · RichXUP — Rise With Others</div>
+    <div class="sans-sm">
+      <a href="https://richxup.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad</a> ·
+      <a href="https://iyzqc5-xc.myshopify.com" target="_blank" rel="noopener noreferrer">Shopify</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
